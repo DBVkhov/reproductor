@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reproductor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1 id="titulo">Cargando...</h1>
+
+  <button id="btn-pausa" onclick="pausa()">⏯ Play / Pausa</button>
+
+  <div class="volumen">
+    <label for="vol">Volumen: <span id="vol-valor">--</span></label>
+    <input type="range" id="vol" min="0" max="100" value="50" oninput="cambiarVolumen(this.value)">
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+body {
+  font-family: sans-serif;
+  background: #1e1e2e;
+  color: #ffffff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  min-height: 3rem;
+}
+
+button {
+  font-size: 2rem;
+  padding: 25px 50px;
+  min-height: 80px;
+  border: none;
+  border-radius: 16px;
+  background: #89b4fa;
+  color: #1e1e2e;
+}
+
+button:active {
+  background: #74a0e8;
+}
+
+.volumen {
+  margin-top: 40px;
+  font-size: 1.5rem;
+}
+
+input[type="range"] {
+  width: 80%;
+  height: 40px;
+  margin-top: 15px;
+}
