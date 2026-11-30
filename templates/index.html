@@ -2,20 +2,27 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- Adapta la página al ancho de móviles y pantallas pequeñas -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reproductor</title>
+  <!-- url_for lo resuelve Flask: genera /static/style.css -->
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <!-- El id permite que app.js cambie este texto -->
   <h1 id="titulo">Cargando...</h1>
 
+  <!-- onclick: al tocar, ejecuta pausa() de app.js -->
   <button id="btn-pausa" onclick="pausa()">⏯ Play / Pausa</button>
 
   <div class="volumen">
     <label for="vol">Volumen: <span id="vol-valor">--</span></label>
-    <input type="range" id="vol" min="0" max="100" value="50" oninput="cambiarVolumen(this.value)">
+    <!-- oninput: se dispara mientras arrastras el slider -->
+    <input type="range" id="vol" min="0" max="100" value="50"
+           oninput="cambiarVolumen(this.value)">
   </div>
 
+  <!-- El script va al final para que los elementos ya existan -->
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

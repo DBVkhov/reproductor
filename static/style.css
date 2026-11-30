@@ -1,3 +1,4 @@
+/* Fondo oscuro, texto centrado: cómodo en un aula */
 body {
   font-family: sans-serif;
   background: #1e1e2e;
@@ -7,11 +8,13 @@ body {
   padding: 20px;
 }
 
+/* min-height evita que la página "salte" al cambiar el título */
 h1 {
   font-size: 2rem;
   min-height: 3rem;
 }
 
+/* Botón grande para usarlo con el dedo (más de 60 px de alto) */
 button {
   font-size: 2rem;
   padding: 25px 50px;
@@ -22,6 +25,7 @@ button {
   color: #1e1e2e;
 }
 
+/* Cambia de color mientras se toca */
 button:active {
   background: #74a0e8;
 }
