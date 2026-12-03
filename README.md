@@ -1,6 +1,6 @@
 # reproductor
 
-Reproductor que se va a utilizar para una raspberry Pi que se abre
+//Reproductor que se va a utilizar para una raspberry Pi que se abre
 desde el navegador web para una red local con
 http://DireccionIpRaspberryPi:5000
 
@@ -25,3 +25,4 @@ sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 
 Asi la direccion quedaria como: http://reproductor.local
+//
