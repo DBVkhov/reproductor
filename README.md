@@ -1,4 +1,4 @@
-# reproductor
+# Reproductor
 
 Reproductor que se va a utilizar para una raspberry Pi que se abre
 desde el navegador web para una red local con
