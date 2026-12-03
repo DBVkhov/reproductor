@@ -40,3 +40,75 @@ input[type="range"] {
   height: 40px;
   margin-top: 15px;
 }
+
+/* --- Buscador, descargas y biblioteca --- */
+section {
+  margin-top: 40px;
+  text-align: left;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+input[type="text"] {
+  font-size: 1.5rem;
+  padding: 12px;
+  width: 65%;
+  border-radius: 12px;
+  border: none;
+}
+
+/* Botones secundarios, más pequeños que el de play */
+button.chico {
+  font-size: 1.2rem;
+  padding: 12px 20px;
+  min-height: 60px;
+}
+
+ul.lista {
+  list-style: none;
+  padding: 0;
+}
+
+ul.lista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #45475a;
+  font-size: 1.2rem;
+}
+
+/* --- Menú de modos y pregunta de descarga --- */
+.oculto {
+  display: none !important;   /* oculta un elemento; JS lo quita/pone */
+}
+
+button.opcion {
+  display: block;
+  width: 90%;
+  max-width: 600px;
+  margin: 15px auto;
+  font-size: 1.8rem;
+}
+
+button.secundario {
+  background: #45475a;
+  color: #ffffff;
+}
+
+.caja {
+  background: #313244;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 20px auto;
+  max-width: 800px;
+  font-size: 1.3rem;
+}
+
+label.check {
+  display: block;
+  margin-top: 12px;
+  font-size: 1.1rem;
+}
