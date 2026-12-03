@@ -5,9 +5,12 @@ desde el navegador web para una red local con
 http://DireccionIpRaspberryPi:5000
 
 Para no usar la ip como direccion, hacer esto en la Raspberry Pi:
-sudo hostnamectl set-hostname reproductor
-sudo systemctl restart avahi-daemon
 
+
+>sudo hostnamectl set-hostname reproductor
+>
+>sudo systemctl restart avahi-daemon
+>
 >sudo apt install -y nginx
 >
 >sudo tee /etc/nginx/sites-available/reproductor > /dev/null << 'EOF'
