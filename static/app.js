@@ -129,7 +129,6 @@ function borrarDescarga(c) {
 // ====== Opción 2: buscar y reproducir online ======
 function buscar() {
   const consulta = document.getElementById("consulta").value.trim();
-  const ambient = document.getElementById("ambient").checked ? "1" : "0";
   const msg = document.getElementById("msg-busqueda");
   const lista = document.getElementById("resultados");
   if (!consulta) return;
@@ -138,7 +137,7 @@ function buscar() {
   lista.replaceChildren();
 
   // encodeURIComponent protege los caracteres especiales del texto escrito
-  fetch(`/buscar?q=${encodeURIComponent(consulta)}&ambient=${ambient}`)
+  fetch(`/buscar?q=${encodeURIComponent(consulta)}`)
     .then(r => r.json())
     .then(datos => {
       msg.textContent = datos.resultados.length ? "" : "Sin resultados";
