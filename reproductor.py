@@ -146,5 +146,43 @@ def ruta_espacio(id_video):
     return buscador.comprobar_espacio(id_video)
 
 
+@app.route("/progreso")
+def ruta_progreso():
+    """Posición actual y duración total, en segundos (None si no hay nada sonando)."""
+    return {
+        "posicion": (enviar(["get_property", "time-pos"]) or {}).get("data"),
+        "duracion": (enviar(["get_property", "duration"]) or {}).get("data"),
+    }
+
+
+@app.route("/saltar", methods=["POST"])
+def ruta_saltar():
+    """POST {"segundos": 120} -> salta a ese momento de la canción."""
+    datos = request.get_json(silent=True) or {}
+    try:
+        segundos = float(datos.get("segundos"))
+    except (TypeError, ValueError):
+        return {"error": "segundos no válidos"}, 400
+    # Esta comparación también rechaza NaN y valores absurdos
+    if not 0 <= segundos < 10**7:
+        return {"error": "segundos fuera de rango"}, 400
+    # "absolute" = ir a ese segundo exacto (sin él, mpv avanzaría esa cantidad)
+    return enviar(["seek", segundos, "absolute"])
+
+
+@app.route("/borrar", methods=["POST"])
+def ruta_borrar():
+    """POST {"id": "..."} -> borra un audio descargado."""
+    datos = request.get_json(silent=True) or {}
+    id_video = datos.get("id", "")
+    archivo = buscador.archivo_de(id_video)
+    if archivo:
+        # Si ese archivo es el que suena, se detiene antes de borrarlo
+        actual = (enviar(["get_property", "path"]) or {}).get("data")
+        if actual == archivo:
+            enviar(["stop"])
+    return buscador.borrar(id_video)
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)

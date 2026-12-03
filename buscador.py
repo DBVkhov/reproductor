@@ -199,6 +199,26 @@ def descargar(id_video, titulo=""):
     return {"estado": "iniciada"}, 202
 
 
+def borrar(id_video):
+    """Borra un audio descargado y su título del índice. Devuelve (respuesta, código)."""
+    if not ID_VALIDO.match(id_video):
+        return {"error": "id no válido"}, 400
+    if DESCARGAS.get(id_video, {}).get("estado") == "en curso":
+        return {"error": "esa descarga sigue en curso"}, 409
+    archivo = archivo_de(id_video)   # solo busca dentro de CARPETA
+    if not archivo:
+        return {"error": "ese audio no está descargado"}, 404
+
+    os.remove(archivo)
+    with _candado:                   # mismo candado que al guardar títulos
+        indice = _leer_indice()
+        if indice.pop(id_video, None) is not None:
+            with open(INDICE, "w", encoding="utf-8") as f:
+                json.dump(indice, f, ensure_ascii=False)
+    DESCARGAS.pop(id_video, None)    # quita su estado ("terminada" o "error")
+    return {"estado": "borrado"}, 200
+
+
 if __name__ == "__main__":
     for v in buscar("rain", 5):
         print(v["titulo"], "|", v["duracion"], "|", v["id"])

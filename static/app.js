@@ -90,10 +90,40 @@ function cargarBiblioteca() {
       document.getElementById("msg-biblioteca").textContent =
         datos.canciones.length ? "" : "Todavía no hay descargas";
       for (const c of datos.canciones) {
-        lista.append(crearItem(c.titulo, "▶ Reproducir",
-                               () => enviarPost("/reproducir", {id: c.id})));
+        const li = document.createElement("li");
+        const titulo = document.createElement("span");
+        titulo.textContent = c.titulo;   // textContent: nunca se interpreta como código
+
+        const acciones = document.createElement("div");   // agrupa los dos botones
+        acciones.className = "acciones";
+
+        const play = document.createElement("button");
+        play.className = "chico";
+        play.textContent = "▶ Reproducir";
+        play.onclick = () => enviarPost("/reproducir", {id: c.id});
+
+        const borrar = document.createElement("button");
+        borrar.className = "chico peligro";
+        borrar.textContent = "🗑 Borrar";
+        borrar.onclick = () => borrarDescarga(c);
+
+        acciones.append(play, borrar);
+        li.append(titulo, acciones);
+        lista.append(li);
       }
     });
+}
+
+function borrarDescarga(c) {
+  // confirm() muestra un cuadro Aceptar/Cancelar antes de hacer nada irreversible
+  if (!confirm(`¿Borrar "${c.titulo}"? No se puede deshacer.`)) return;
+  enviarPost("/borrar", {id: c.id}).then(r => {
+    if (r.error) {
+      document.getElementById("msg-biblioteca").textContent = r.error;
+    }
+    cargarBiblioteca();
+    actualizarDescargas();
+  });
 }
 
 // ====== Opción 2: buscar y reproducir online ======
@@ -217,3 +247,58 @@ actualizarEstado();
 actualizarDescargas();
 setInterval(actualizarEstado, 3000);
 setInterval(actualizarDescargas, 3000);
+
+// ====== Barra de tiempo ======
+let arrastrando = false;   // mientras la arrastras, no la actualizamos solos
+
+// Convierte segundos a "m:ss" o "h:mm:ss"
+function formatearTiempo(s) {
+  s = Math.max(0, Math.floor(s));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const seg = s % 60;
+  const dos = n => String(n).padStart(2, "0");   // 5 -> "05"
+  return h ? `${h}:${dos(m)}:${dos(seg)}` : `${m}:${dos(seg)}`;
+}
+
+// Pide la posición a Flask y mueve la barra
+function actualizarProgreso() {
+  if (arrastrando) return;   // no pelear con el dedo del usuario
+  fetch("/progreso")
+    .then(r => r.json())
+    .then(d => {
+      const barra = document.getElementById("barra");
+      if (d.posicion === null || d.duracion === null) {
+        // Nada sonando todavía (o cargando): barra apagada
+        barra.disabled = true;
+        barra.value = 0;
+        document.getElementById("tiempo-actual").textContent = "0:00";
+        document.getElementById("tiempo-total").textContent = "--:--";
+        return;
+      }
+      barra.disabled = false;
+      barra.max = Math.floor(d.duracion);
+      barra.value = d.posicion;
+      document.getElementById("tiempo-actual").textContent = formatearTiempo(d.posicion);
+      document.getElementById("tiempo-total").textContent = formatearTiempo(d.duracion);
+    })
+    .catch(() => {});   // si falla una consulta, se reintenta en un segundo
+}
+
+// Mientras arrastras: solo cambia el número, sin saltar todavía
+function moviendoBarra(valor) {
+  arrastrando = true;
+  document.getElementById("tiempo-actual").textContent = formatearTiempo(valor);
+}
+
+// Al soltar: ahora sí se salta a ese momento
+function soltarBarra(valor) {
+  enviarPost("/saltar", {segundos: Number(valor)})
+    .then(() => {
+      arrastrando = false;
+      actualizarProgreso();   // refresca ya, sin esperar al siguiente segundo
+    });
+}
+
+actualizarProgreso();
+setInterval(actualizarProgreso, 1000);   // una vez por segundo

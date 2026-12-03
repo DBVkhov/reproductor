@@ -1,1 +1,4 @@
 venv/
+musica/
+__pycache__/
+*.pyc
