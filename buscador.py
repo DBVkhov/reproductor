@@ -37,18 +37,16 @@ def formatear_bytes(n):
     return f"{n / 1024**2:.0f} MB"
 
 
-def buscar(consulta, n=10, ambient=False):
+def buscar(consulta, n=10):
     """Busca n vídeos con el texto exacto del usuario.
 
-    Si ambient=True, añade la palabra 'ambient' a la búsqueda.
     Devuelve [{id, titulo, duracion}].
     """
-    texto = f"ambient {consulta}" if ambient else consulta
     # extract_flat = solo datos básicos (como --flat-playlist), sin analizar cada vídeo
     opciones = {"extract_flat": True, "quiet": True}
     try:
         with YoutubeDL(opciones) as ydl:
-            info = ydl.extract_info(f"ytsearch{n}:{texto}", download=False)
+            info = ydl.extract_info(f"ytsearch{n}:{consulta}", download=False)
     except DownloadError as error:
         print("Error al buscar:", error)
         return []

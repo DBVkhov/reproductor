@@ -87,12 +87,11 @@ def estado():
 # --- Búsqueda, descargas y biblioteca ---
 @app.route("/buscar")
 def ruta_buscar():
-    """GET /buscar?q=texto&ambient=1 -> título y duración de cada resultado."""
+    """GET /buscar?q=texto -> título y duración de cada resultado."""
     q = request.args.get("q", "").strip()
     if not q:
         return {"resultados": []}
-    ambient = request.args.get("ambient") == "1"
-    return {"resultados": buscador.buscar(q, ambient=ambient)}
+    return {"resultados": buscador.buscar(q)}
 
 
 @app.route("/reproducir_online", methods=["POST"])
