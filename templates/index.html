@@ -3,70 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reproductor</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Música de fondo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <!-- Reproductor: siempre visible -->
+<main class="app">
+
+  <!-- Título de lo que suena -->
   <h1 id="titulo">Nada en reproducción</h1>
 
-  <!-- Barra de tiempo: arrastra para saltar a otro momento -->
+  <!-- Pausa + tiempo -->
   <div class="controles">
-    <button id="btn-pausa" onclick="pausa()">⏯</button>
+    <button id="btn-pausa" class="btn-pausa" onclick="pausa()" aria-label="Pausa / reanudar">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+    </button>
     <div class="tiempo">
       <span id="tiempo-actual">0:00</span>
-      <input type="range" id="barra" min="0" max="100" step="1" value="0" disabled
+      <input type="range" id="barra" min="0" max="100" value="0" disabled
              oninput="moviendoBarra(this.value)" onchange="soltarBarra(this.value)">
       <span id="tiempo-total">--:--</span>
     </div>
   </div>
 
+  <!-- Volumen: solo icono + barra -->
   <div class="volumen">
-    <label for="vol">Volumen: <span id="vol-valor">--</span></label>
-    <input type="range" id="vol" min="0" max="100" value="50"
-           oninput="cambiarVolumen(this.value)">
+    <svg class="icono-vol" viewBox="0 0 24 24" role="img" aria-label="Volumen" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    <input type="range" id="vol" min="0" max="100" value="50" oninput="cambiarVolumen(this.value)">
   </div>
 
-  <!-- Pregunta que aparece tras reproducir algo online -->
-  <div id="pregunta" class="caja oculto">
-    <p id="pregunta-texto"></p>
-    <button class="chico" onclick="respuestaDescarga(true)">Sí, descargar</button>
-    <button class="chico secundario" onclick="respuestaDescarga(false)">No</button>
-  </div>
+  <!-- Pestañas -->
+  <nav class="pestanas">
+    <button id="tab-buscar" class="activa" onclick="mostrar('buscar')">Buscar</button>
+    <button id="tab-biblioteca" onclick="mostrar('biblioteca')">Mi biblioteca</button>
+  </nav>
 
-  <!-- Menú inicial: elegir qué hacer -->
-  <section id="menu">
-    <h2>¿Qué quieres hacer?</h2>
-    <button class="opcion" onclick="mostrar('panel-descargas')">📁 Reproducir mis descargas</button>
-    <button class="opcion" onclick="mostrar('panel-online')">🔎 Buscar online</button>
-  </section>
-
-  <!-- Opción 1: biblioteca descargada -->
-  <section id="panel-descargas" class="oculto">
-    <button class="chico secundario" onclick="mostrar('menu')">← Volver</button>
-    <h2>Mis descargas</h2>
-    <p id="msg-biblioteca"></p>
-    <ul id="biblioteca" class="lista"></ul>
-  </section>
-
-  <!-- Opción 2: buscar online (escribes lo que quieras) -->
-  <section id="panel-online" class="oculto">
-    <button class="chico secundario" onclick="mostrar('menu')">← Volver</button>
-    <h2>Buscar online</h2>
-    <form onsubmit="buscar(); return false;">
-      <input type="text" id="consulta" placeholder="Escribe lo que quieras buscar">
-      <button type="submit" class="chico">Buscar</button>
+  <!-- Pestaña Buscar -->
+  <section id="panel-buscar">
+    <form class="buscador" onsubmit="buscar(); return false;">
+      <div class="campo">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="text" id="consulta" placeholder="Busca música en YouTube" aria-label="Buscar música" autocomplete="off">
+      </div>
+      <button type="submit" class="btn-buscar">Buscar</button>
     </form>
-    <p id="msg-busqueda"></p>
+    <p id="msg-busqueda" class="mensaje"></p>
     <ul id="resultados" class="lista"></ul>
   </section>
 
-  <!-- Descargas en marcha (solo se muestra si hay alguna) -->
-  <section id="seccion-descargas" class="oculto">
-    <h2>Descargas</h2>
-    <ul id="descargas" class="lista"></ul>
+  <!-- Pestaña Biblioteca -->
+  <section id="panel-biblioteca" class="oculto">
+    <p id="msg-biblioteca" class="mensaje"></p>
+    <ul id="biblioteca" class="lista"></ul>
   </section>
 
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</main>
+<script src="/static/app.js"></script>
 </body>
 </html>

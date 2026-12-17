@@ -1,189 +1,285 @@
-/* Fondo oscuro, texto centrado: cómodo en un aula */
+/* ============ Variables (cambia aquí los colores) ============ */
+:root {
+  --fondo-1: #0b0620;
+  --fondo-2: #1a0b3a;
+  --fondo-3: #3a0f4f;
+  --texto:   #f2e9ff;
+  --tenue:   #a794d4;
+  --rosa:    #ff4ac8;
+  --rosa-2:  #ff8fdc;
+  --cian:    #2ee6d6;
+  --linea:   #3a2670;
+  --pista:   #2d1b57;
+}
+
+/* ============ Base ============ */
+* { box-sizing: border-box; }
+
 body {
-  font-family: sans-serif;
-  background: #1e1e2e;
-  color: #ffffff;
-  text-align: start;
   margin: 0;
-  padding: 20px;
+  min-height: 100vh;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(180deg, var(--fondo-1) 0%, var(--fondo-2) 70%, var(--fondo-3) 100%) fixed;
 }
 
-/* min-height evita que la página "salte" al cambiar el título */
+button, input { font-family: inherit; }
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
 h1 {
-  font-size: 2rem;
-  min-height: 3rem;
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  text-shadow: 0 0 24px rgba(255, 74, 200, .55);
 }
 
-/* Botón grande para usarlo con el dedo (más de 60 px de alto) */
-button {
-  font-size: 2rem;
-  padding: 25px 50px;
-  min-height: 80px;
-  border: none;
-  border-radius: 16px;
-  background: #89b4fa;
-  color: #1e1e2e;
-}
+.oculto { display: none !important; }
 
-/* Cambia de color mientras se toca */
-button:active {
-  background: #74a0e8;
-}
-
-.volumen {
-  margin-top: 40px;
-  font-size: 1.5rem;
-}
-
+/* ============ Barras (vol y tiempo) ============ */
+/* --p lo rellena app.js con el % de la barra */
 input[type="range"] {
-  width: 80%;
-  height: 40px;
-  margin-top: 15px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 28px;
+  margin: 0;
+  cursor: pointer;
+}
+input[type="range"]:disabled { opacity: .45; cursor: default; }
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--rosa) 0, var(--cian) var(--p, 0%), var(--pista) var(--p, 0%));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 0 14px var(--cian);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--pista);
+}
+input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--cian);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 0 14px var(--cian);
 }
 
-/* --- Buscador, descargas y biblioteca --- */
-section {
-  margin-top: 40px;
-  text-align: left;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-input[type="text"] {
-  font-size: 1.5rem;
-  padding: 12px;
-  width: 65%;
-  border-radius: 12px;
-  border: none;
-}
-
-/* Botones secundarios, más pequeños que el de play */
-button.chico {
-  font-size: 1.2rem;
-  padding: 12px 20px;
-  min-height: 60px;
-}
-
-ul.lista {
-  list-style: none;
-  padding: 0;
-}
-
-ul.lista li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #45475a;
-  font-size: 1.2rem;
-}
-
-/* --- Menú de modos y pregunta de descarga --- */
-.oculto {
-  display: none !important;   /* oculta un elemento; JS lo quita/pone */
-}
-
-button.opcion {
-  display: block;
-  width: 90%;
-  max-width: 600px;
-  margin: 15px auto;
-  font-size: 1.8rem;
-}
-
-button.secundario {
-  background: #45475a;
-  color: #ffffff;
-}
-
-.caja {
-  background: #313244;
-  border-radius: 16px;
-  padding: 16px;
-  margin: 20px auto;
-  max-width: 800px;
-  font-size: 1.3rem;
-}
-
-
-/* --- Barra de tiempo --- */
-.tiempo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 800px;
-  margin: 20px auto;
-  font-size: 1.3rem;
-}
-
-/* El slider ocupa todo el espacio entre los dos tiempos */
-.tiempo input[type="range"] {
-  flex: 1;
-  width: auto;
-  margin-top: 0;
-}
-
-/* Cifras del mismo ancho: los números no "bailan" al cambiar */
-.tiempo span {
-  min-width: 4.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Gris mientras no hay nada sonando */
-.tiempo input[type="range"]:disabled {
-  opacity: 0.4;
-}
-
-/* --- Botones de cada canción de la biblioteca --- */
-.acciones {
-  display: flex;
-  gap: 8px;
-}
-
-/* Rojo: distingue la acción irreversible */
-button.peligro {
-  background: #f38ba8;
-  color: #1e1e2e;
-}
-
-/* --- Botón de pausa y barra de tiempo en la misma fila --- */
+/* ============ Reproductor ============ */
 .controles {
   display: flex;
   align-items: center;
-  gap: 16px;
-  max-width: 800px;
-  margin: 20px auto;
+  gap: 20px;
 }
 
-/* El botón no se encoge; la barra ocupa el resto del ancho */
-.controles button {
+.btn-pausa {
   flex: none;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--rosa);
+  background: rgba(255, 74, 200, .12);
+  box-shadow: 0 0 24px rgba(255, 74, 200, .6);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
 }
+.btn-pausa svg { fill: var(--rosa); }
+.btn-pausa:active { transform: scale(.95); }
 
-.controles .tiempo {
+.tiempo {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--cian);
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+}
+.tiempo input { flex: 1; min-width: 0; }
+
+.volumen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cian);
+}
+.icono-vol { width: 28px; height: 28px; flex: none; }
+.volumen input { width: 200px; max-width: 60%; }
+
+/* ============ Pestañas ============ */
+.pestanas {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--linea);
+}
+.pestanas button {
+  padding: 10px 4px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--tenue);
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pestanas button.activa {
+  color: var(--rosa-2);
+  border-bottom-color: var(--rosa);
+  font-weight: 700;
+}
+
+/* ============ Buscador ============ */
+.buscador { display: flex; gap: 12px; }
+
+.campo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--cian);
+  background: rgba(46, 230, 214, .06);
+  color: var(--cian);
+  box-shadow: 0 0 18px rgba(46, 230, 214, .25);
+}
+.campo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--texto);
+  font-size: 1.1rem;
+}
+.campo input::placeholder { color: var(--tenue); }
+
+.btn-buscar {
+  padding: 0 26px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--rosa);
+  color: var(--fondo-2);
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(255, 74, 200, .5);
+  cursor: pointer;
+}
+
+.mensaje { margin: 0; min-height: 1.2em; color: var(--tenue); }
+
+/* ============ Listas (resultados y biblioteca) ============ */
+.lista {
+  list-style: none;
   margin: 0;
-  max-width: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Barra de volumen más corta */
-.volumen input[type="range"] {
-  width: 40%;
-  max-width: 320px;
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--linea);
+}
+.fila.sonando {
+  background: rgba(255, 74, 200, .10);
+  border-color: var(--rosa);
+  box-shadow: 0 0 18px rgba(255, 74, 200, .25);
 }
 
-/* En pantallas estrechas (móvil) la barra pasa a una línea propia */
-@media (max-width: 600px) {
-  .controles {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .controles .tiempo {
-    flex-basis: 100%;
-  }
-  .volumen input[type="range"] {
-    width: 70%;
-  }
+.fila .datos { flex: 1; min-width: 0; }
+.fila .nombre {
+  font-size: 1.05rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fila .detalle { margin-top: 2px; font-size: .8rem; color: var(--tenue); }
+
+.mini-barra {
+  margin-top: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pista);
+}
+.mini-barra div {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--rosa), var(--cian));
+}
+
+/* Botón redondo de reproducir / borrar */
+.redondo {
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--cian);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.redondo svg { fill: var(--cian); }
+.redondo.borrar { border: 1px solid #4a3a78; width: 40px; height: 40px; }
+.redondo.borrar svg { fill: none; stroke: var(--rosa-2); }
+
+/* Estados de descarga (píldoras) */
+.pastilla {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.pastilla.hecha    { background: rgba(46, 230, 214, .14); color: var(--cian); }
+.pastilla.en-curso { background: rgba(255, 74, 200, .14); color: var(--rosa-2); }
+.pastilla.error    { background: rgba(255, 74, 200, .08); color: #ffb3a7; }
+.pastilla.sin-sitio { border-color: #4a3a78; color: #9a8bc4; }
+button.pastilla.descargar { border-color: var(--rosa); color: var(--rosa-2); cursor: pointer; }
+.pastilla svg { stroke: currentColor; fill: none; }
+
+/* ============ Pantallas pequeñas ============ */
+@media (max-width: 700px) {
+  h1 { font-size: 1.7rem; }
+  .app { padding: 20px 16px 40px; gap: 18px; }
+  .fila { gap: 10px; padding: 10px 12px; }
+  .pastilla { padding: 8px 12px; font-size: .8rem; }
+}
+@media (max-width: 420px) {
+  .buscador { flex-direction: column; }
+  .btn-buscar { height: 48px; }
 }
