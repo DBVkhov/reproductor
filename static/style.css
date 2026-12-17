@@ -3,7 +3,7 @@ body {
   font-family: sans-serif;
   background: #1e1e2e;
   color: #ffffff;
-  text-align: center;
+  text-align: start;
   margin: 0;
   padding: 20px;
 }
@@ -146,4 +146,44 @@ button.secundario {
 button.peligro {
   background: #f38ba8;
   color: #1e1e2e;
+}
+
+/* --- Botón de pausa y barra de tiempo en la misma fila --- */
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+/* El botón no se encoge; la barra ocupa el resto del ancho */
+.controles button {
+  flex: none;
+}
+
+.controles .tiempo {
+  flex: 1;
+  margin: 0;
+  max-width: none;
+}
+
+/* Barra de volumen más corta */
+.volumen input[type="range"] {
+  width: 40%;
+  max-width: 320px;
+}
+
+/* En pantallas estrechas (móvil) la barra pasa a una línea propia */
+@media (max-width: 600px) {
+  .controles {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .controles .tiempo {
+    flex-basis: 100%;
+  }
+  .volumen input[type="range"] {
+    width: 70%;
+  }
 }

@@ -11,14 +11,15 @@
   <h1 id="titulo">Nada en reproducción</h1>
 
   <!-- Barra de tiempo: arrastra para saltar a otro momento -->
-  <div class="tiempo">
-    <span id="tiempo-actual">0:00</span>
-    <input type="range" id="barra" min="0" max="100" step="1" value="0" disabled
-           oninput="moviendoBarra(this.value)" onchange="soltarBarra(this.value)">
-    <span id="tiempo-total">--:--</span>
+  <div class="controles">
+    <button id="btn-pausa" onclick="pausa()">⏯</button>
+    <div class="tiempo">
+      <span id="tiempo-actual">0:00</span>
+      <input type="range" id="barra" min="0" max="100" step="1" value="0" disabled
+             oninput="moviendoBarra(this.value)" onchange="soltarBarra(this.value)">
+      <span id="tiempo-total">--:--</span>
+    </div>
   </div>
-
-  <button id="btn-pausa" onclick="pausa()">⏯ Play / Pausa</button>
 
   <div class="volumen">
     <label for="vol">Volumen: <span id="vol-valor">--</span></label>
