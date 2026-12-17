@@ -23,8 +23,9 @@ Instalación
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y mpv nodejs python3 python3-venv python3-pip git
 
-
 nodejs es necesario para que yt-dlp pueda leer YouTube.
+
+
 2. Descarga el proyecto
 cd ~
 git clone https://github.com/TU_USUARIO/reproductor.git
@@ -57,6 +58,8 @@ nano ~/.config/systemd/user/reproductor.service
 
 
 Contenido (ajusta la ruta si clonaste en otra carpeta):
+
+```
 [Unit]
 Description=Reproductor de musica de fondo
 After=network-online.target sound.target
@@ -71,7 +74,7 @@ RestartSec=3
 
 [Install]
 WantedBy=default.target
-
+```
 
 2. Actívalo:
 systemctl --user daemon-reload
@@ -92,7 +95,6 @@ Pantalla táctil en modo quiosco (opcional)
 Para que la página se abra sola a pantalla completa al encender la Pi, añade Chromium al arranque del escritorio. En Raspberry Pi OS con labwc, edita:
 nano ~/.config/labwc/autostart
 
-
 y añade al final:
 chromium-browser --kiosk --noerrdialogs --disable-infobars http://localhost:5000 &
 
@@ -108,12 +110,12 @@ sudo apt install -y avahi-daemon
 sudo systemctl enable --now avahi-daemon
 sudo reboot
 
-
 Después del reinicio, desde otro dispositivo de la misma red:
 http://reproductor.local:5000
 
-
 El nombre solo puede tener letras minúsculas, números y guiones. Si tienes varias Raspberry Pi en la misma red, usa un nombre distinto en cada una (por ejemplo reproductor-aula1).
+
+
 2. Quitar el :5000 (opcional)
 Un proxy inverso con nginx recibe las visitas en el puerto 80 (el que usa el navegador por defecto) y las pasa al programa.
 sudo apt install -y nginx
@@ -121,6 +123,7 @@ sudo nano /etc/nginx/sites-available/reproductor
 
 
 Contenido:
+
 ```
 
 server {
@@ -161,13 +164,28 @@ Uso
 3.	Pulsa Descargar para guardarlo en la Raspberry Pi. Verás el progreso y, al terminar, "Descargada". Si no cabe en el disco, aparece "Sin espacio".
 4.	En Mi biblioteca están las pistas descargadas; desde ahí puedes reproducirlas o borrarlas.
 Solución de problemas
+
 Problema	Qué hacer
+
 No suena nada	Comprueba la salida de audio con raspi-config (System Options → Audio) y el volumen del sistema con alsamixer.
-Error ytdl_hook failed o "page needs to be reloaded"	Instala nodejs (sudo apt install nodejs) y actualiza yt-dlp: source venv/bin/activate && pip install -U "yt-dlp[default]".
-/tmp/mpv-socket da Permission denied	Bórralo con rm /tmp/mpv-socket (sin sudo) y reinicia el programa.
-ModuleNotFoundError: flask	No está activado el entorno virtual: source venv/bin/activate.
+
+Error ytdl_hook failed o "page needs to be reloaded"	
+
+Instala nodejs (sudo apt install nodejs) y actualiza yt-dlp:
+
+source venv/bin/activate && pip install -U "yt-dlp[default]".
+
+/tmp/mpv-socket da Permission denied	
+
+Bórralo con rm /tmp/mpv-socket (sin sudo) y reinicia el programa.
+
+ModuleNotFoundError: flask	
+
+No está activado el entorno virtual: source venv/bin/activate.
+
 No abre desde el móvil	Comprueba que están en la misma red y que usas la IP de la Pi (hostname -I).
 
 
 Seguridad
+
 La aplicación no tiene contraseña: cualquiera conectado a tu red puede controlar la música y descargar o borrar archivos. Úsala solo en redes de confianza y no abras el puerto 5000 a internet.
