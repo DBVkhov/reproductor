@@ -32,6 +32,8 @@ cd reproductor
 
 
 Cambia TU_USUARIO por el usuario de GitHub donde esté publicado.
+
+
 3. Crea el entorno virtual e instala las librerías
 python3 -m venv venv
 source venv/bin/activate
@@ -47,6 +49,8 @@ Para pararlo: Ctrl+C.
 No uses sudo para ejecutarlo ni debug=True en Flask: arrancaría dos veces mpv.
 Arranque automático al encender
 Con un servicio de systemd de usuario el reproductor arranca solo y se reinicia si falla.
+
+
 1. Crea el archivo del servicio:
 mkdir -p ~/.config/systemd/user
 nano ~/.config/systemd/user/reproductor.service
@@ -76,6 +80,8 @@ loginctl enable-linger $USER
 
 
 enable-linger hace que el servicio arranque al encender la Pi aunque nadie haya iniciado sesión.
+
+
 3. Comprueba que funciona:
 systemctl --user status reproductor.service
 journalctl --user -u reproductor.service -f
@@ -94,6 +100,8 @@ chromium-browser --kiosk --noerrdialogs --disable-infobars http://localhost:5000
 En versiones anteriores con X11, el archivo es ~/.config/lxsession/LXDE-pi/autostart.
 Acceder con un nombre en vez de la IP
 Se puede entrar con http://reproductor.local en lugar de http://192.168.1.45:5000. Funciona con mDNS (avahi), que viene incluido en Raspberry Pi OS y no necesita configurar el router.
+
+
 1. Ponle nombre a la Raspberry Pi
 sudo hostnamectl set-hostname reproductor
 sudo apt install -y avahi-daemon
