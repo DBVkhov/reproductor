@@ -3,15 +3,17 @@ Reproductor de música de fondo
 Reproductor de música ambiente para clases, pensado para una Raspberry Pi con pantalla táctil. Se controla desde una página web (en la propia pantalla o desde un móvil de la misma red).
 
 
-·	Busca música en YouTube (título y duración).
-·	Reproduce online o descarga el audio para escucharlo sin conexión.
-·	Biblioteca de pistas descargadas, con opción de borrar.
-·	Control de pausa, volumen y barra de tiempo.
+Busca música en YouTube (título y duración).
+Reproduce online o descarga el audio para escucharlo sin conexión.
+Biblioteca de pistas descargadas, con opción de borrar.
+Control de pausa, volumen y barra de tiempo.
 Funciona con mpv (reproduce), yt-dlp (busca y descarga) y Flask (servidor web).
+
+
 Requisitos
-·	Raspberry Pi 3, 4 o 5 con Raspberry Pi OS (Bookworm o posterior) y conexión a internet.
-·	Salida de audio configurada (jack, HDMI o altavoz USB/Bluetooth).
-·	Unos 2 GB libres en la tarjeta SD para empezar. Las descargas ocupan sitio: una hora de audio son unos 60-100 MB.
+Raspberry Pi 3, 4 o 5 con Raspberry Pi OS (Bookworm o posterior) y conexión a internet.
+Salida de audio configurada (jack, HDMI o altavoz USB/Bluetooth).
+Unos 2 GB libres en la tarjeta SD para empezar. Las descargas ocupan sitio: una hora de audio son unos 60-100 MB.
 
 
 Instalación
